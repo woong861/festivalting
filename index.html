@@ -2656,6 +2656,59 @@ body::before {
 }
 .kakao-cta:hover { box-shadow: 0 6px 16px rgba(254, 229, 0, 0.55); }
 .kakao-cta:active { transform: translateY(2px); }
+
+/* ====== 최상단 오픈카톡 CTA (성공 모달 상단) ====== */
+.kakao-primary-cta {
+  margin: 14px 0 6px;
+  padding: 14px 14px 12px;
+  background: linear-gradient(135deg, #fff8dc 0%, #fffbe7 100%);
+  border: 2px solid #ffd400;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(255, 212, 0, 0.3);
+  text-align: center;
+  animation: kpcPulse 2.4s ease-in-out infinite;
+}
+@keyframes kpcPulse {
+  0%, 100% { box-shadow: 0 6px 18px rgba(255, 212, 0, 0.3); }
+  50% { box-shadow: 0 10px 28px rgba(255, 180, 0, 0.55); }
+}
+.kpc-urgency {
+  font-family: 'Jua', sans-serif;
+  font-size: 13.5px;
+  color: #c43d8a;
+  margin-bottom: 8px;
+  letter-spacing: 0.1px;
+}
+.kakao-cta-top {
+  padding: 16px 12px;
+  font-size: 17px;
+  margin-top: 0;
+  box-shadow: 0 6px 18px rgba(254, 229, 0, 0.55);
+}
+.kpc-sub {
+  font-family: 'Gaegu', cursive;
+  font-size: 12.5px;
+  color: #7a4a24;
+  margin-top: 8px;
+  line-height: 1.35;
+}
+
+/* ====== 여학우 소개팅(쪽지팅 무료) 분기 — 입금 섹션을 무료 안내로 대체 ====== */
+#successModal.female-free .pay-info-valid,
+#successModal.female-free .pay-info-review { display: none; }
+#successModal.female-free .next-step-pay::after {
+  content: '💗 여학우 쪽지팅은 참여비 무료!';
+  display: block;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #fff2fa, #ffe7f6);
+  border: 2px dashed #ff8fbe;
+  border-radius: 12px;
+  color: #c43d8a;
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+  text-align: center;
+  letter-spacing: 0.2px;
+}
 .next-warn {
   font-family: 'Gaegu', cursive;
   font-size: 12px;
@@ -3506,6 +3559,13 @@ body::before {
       <div class="url-stamp">postitt.cloud</div>
       <div class="follow-stamp">📷 @_posting2</div>
     </div>
+    <div class="kakao-primary-cta">
+      <div class="kpc-urgency">📌 지금 바로 입장해야 매칭 가능!</div>
+      <a href="https://open.kakao.com/o/sCQOUiNi" target="_blank" rel="noopener" class="kakao-cta kakao-cta-top">
+        💬 오픈카톡방 입장하기
+      </a>
+      <div class="kpc-sub">📸 기본프로필로 입장 → 본인 사진 1장만 보내면 끝!</div>
+    </div>
     <div class="next-steps">
       <div class="next-title">📌 신청 마무리하기 (필수)</div>
       <ol class="next-list">
@@ -3875,6 +3935,15 @@ document.getElementById('applyForm').addEventListener('submit', function(e) {
   const _validation = isValidApplication(this);
   const _payStep = document.querySelector('.next-step-pay');
   if (_payStep) _payStep.dataset.mode = _validation.valid ? 'valid' : 'review';
+
+  // ===== 여학우 + 쪽지팅(소개팅) → 참여비 무료 분기 =====
+  const _gender = (this.querySelector('input[name="gender"]:checked') || {}).value || '';
+  const _isSogae = userEvent === '소개팅';
+  const _successModalEl = document.getElementById('successModal');
+  if (_successModalEl) {
+    const femaleFree = (_gender === '여' || _gender === '여자') && _isSogae;
+    _successModalEl.classList.toggle('female-free', femaleFree);
+  }
 
   // ===== 유효 신청에만 Solapi 계좌 안내 문자 발송 =====
   if (_validation.valid) {
