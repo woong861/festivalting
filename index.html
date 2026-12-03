@@ -4149,10 +4149,21 @@ document.getElementById('applyForm').addEventListener('submit', function(e) {
   }
 
   // ===== 에타 홍보 신청자에게만 홍보 박스 노출 =====
+  // 단, 검열 실패자(가짜 신청)에겐 숨김 + 이미 홍보 포화 학교는 제외
   try {
     const promoBox = document.getElementById('promoBox');
     if (promoBox) {
-      if (_wantsPromo) {
+      // 홍보 제외 학교 (서연고성한중경시 + 건동홍 + 이숙성동) — 쪽지팅 홍보 포화 상태인 학교들
+      // '성대' 약칭은 한성대 오매칭 우려로 제외 (성균관 공식 명칭만 매칭)
+      const PROMO_EXCLUDED_SCHOOLS = [
+        '서울대','연세','연대','고려','고대','성균관','한양','한대','중앙','중대','경희','서강',
+        '건국','건대','동국','동대','홍익','홍대',
+        '이화','이대','숙명','숙대','성신','동덕'
+      ];
+      const _schoolRaw = (userSchool || '').replace(/\s+/g, '');
+      const _schoolExcluded = _schoolRaw && PROMO_EXCLUDED_SCHOOLS.some(k => _schoolRaw.includes(k));
+      const showPromo = _wantsPromo && _validation.valid && !_schoolExcluded;
+      if (showPromo) {
         document.getElementById('promoTitle').textContent = PROMO_TITLE;
         document.getElementById('promoBody').textContent = PROMO_BODY;
         promoBox.hidden = false;
