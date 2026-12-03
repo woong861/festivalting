@@ -2693,6 +2693,132 @@ body::before {
   line-height: 1.35;
 }
 
+/* ====== 에타 홍보 블록 (폼 체크박스) ====== */
+.promo-field { margin: 14px 0 6px; }
+.promo-opt {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: #fffbea;
+  border: 2px solid #ffd966;
+  border-radius: 16px;
+  padding: 14px;
+  cursor: pointer;
+}
+.promo-opt input {
+  width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: #ff4dd2;
+}
+.promo-opt .po-t {
+  display: block;
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+  color: #c43d8a;
+  line-height: 1.3;
+}
+.promo-opt .po-s {
+  display: block;
+  font-family: 'Gaegu', cursive;
+  font-size: 12.5px;
+  color: #7a4a5e;
+  margin-top: 4px;
+  line-height: 1.55;
+}
+.promo-opt .po-s b { color: #c43d8a; font-family: 'Jua', sans-serif; font-size: 11.5px; letter-spacing: 0.2px; }
+
+/* ====== 홍보 박스 (성공 모달) ====== */
+.promo-box {
+  margin: 14px 0 6px;
+  background: #fffbea;
+  border: 2px solid #ffd966;
+  border-radius: 18px;
+  padding: 16px;
+  text-align: left;
+}
+.promo-box .pb-t {
+  display: block;
+  font-family: 'Jua', sans-serif;
+  font-size: 17px;
+  color: #c43d8a;
+  margin-bottom: 6px;
+}
+.promo-box .pb-intro {
+  display: block;
+  font-family: 'Gaegu', cursive;
+  font-size: 13px;
+  color: #7a4a5e;
+  line-height: 1.55;
+}
+.promo-box .pb-rules {
+  margin: 10px 0 6px;
+  padding-left: 18px;
+  font-family: 'Gaegu', cursive;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #5a3340;
+}
+.promo-box .pb-rules b { color: #c43d8a; font-family: 'Jua', sans-serif; font-size: 12.5px; }
+.promo-box .pb-lb {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Jua', sans-serif;
+  font-size: 12.5px;
+  color: #8a6a24;
+  margin-top: 12px;
+}
+.promo-box .pb-lb button {
+  border: 0;
+  border-radius: 9px;
+  padding: 6px 12px;
+  font-family: 'Jua', sans-serif;
+  font-size: 12.5px;
+  background: #ffd966;
+  color: #7a4a24;
+  cursor: pointer;
+}
+.promo-box .pb-lb button.copied { background: #a3e4a3; color: #2a5a2a; }
+.promo-box pre {
+  white-space: pre-wrap;
+  font-family: 'Gaegu', cursive;
+  font-size: 13.5px;
+  color: #3a2630;
+  background: #fff;
+  border: 1px solid #ffe29a;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 6px 0 0;
+  line-height: 1.65;
+  max-height: 240px;
+  overflow: auto;
+}
+.promo-box img {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 6px;
+  display: block;
+}
+.promo-box .pb-example { border: 1px solid #f0e3a0; }
+.promo-box .pb-dl {
+  display: block;
+  text-align: center;
+  border-radius: 12px;
+  padding: 12px;
+  font-family: 'Jua', sans-serif;
+  font-size: 14.5px;
+  color: #fff;
+  background: linear-gradient(135deg, #ff4dd2, #c43d8a);
+  margin-top: 8px;
+  text-decoration: none;
+}
+.promo-box .pb-tip {
+  display: block;
+  font-family: 'Gaegu', cursive;
+  font-size: 12px;
+  color: #8a7050;
+  margin-top: 6px;
+  text-align: center;
+}
+
 /* ====== 여학우 소개팅(쪽지팅 무료) 분기 — 입금 섹션을 무료 안내로 대체 ====== */
 #successModal.female-free .pay-info-valid,
 #successModal.female-free .pay-info-review { display: none; }
@@ -3538,6 +3664,10 @@ body::before {
         </div>
       </div>
 
+      <div class="field promo-field">
+        <label class="promo-opt"><input type="checkbox" id="promoOpt"><span><b class="po-t">📣 에타에 홍보글 올리고 카드 1장 무료로 받기</b><small class="po-s">체크하면 제출 후 <b>제목·본문·사진</b>을 바로 드려요. 복사해서 <b>교내 홍보게시판</b>에 올리고 캡처만 보내주시면 돼요. (선택)</small></span></label>
+      </div>
+
       <button type="submit" class="submit-btn">쪽지 보내기 💌</button>
     </form>
   </div>
@@ -3602,6 +3732,25 @@ body::before {
         💬 오픈카톡방 입장하기
       </a>
       <p class="next-warn">⚠️ 사진 확인 후 매칭 진행됩니다</p>
+    </div>
+    <div class="promo-box" id="promoBox" hidden>
+      <b class="pb-t">📣 홍보글 올리고 카드 +1 받기</b>
+      <span class="pb-intro">😀 아래 <b>제목·본문·첨부사진</b> 그대로 올려주시면 돼요!</span>
+      <ul class="pb-rules">
+        <li><b>교내 홍보게시판</b>에 올려주세요 (<b>연합게시판 X</b>)</li>
+        <li>올린 글 캡처는 <b>전체가 보이게 2장</b> 오픈채팅으로 보내주세요</li>
+        <li>운영진 확인 후 <b>카드 +1</b> 지급</li>
+      </ul>
+      <div class="pb-lb"><span>제목</span><button type="button" id="promoTitleBtn">복사</button></div>
+      <pre id="promoTitle"></pre>
+      <div class="pb-lb"><span>본문</span><button type="button" id="promoBodyBtn">복사</button></div>
+      <pre id="promoBody"></pre>
+      <div class="pb-lb"><span>첨부 사진</span></div>
+      <img src="promo-postitt.png" alt="쪽지팅 홍보 사진" id="promoImg">
+      <a class="pb-dl" href="promo-postitt.png" download="쪽지팅_홍보.png">📥 사진 저장하기</a>
+      <span class="pb-tip">저장이 안 되면 사진을 꾹 눌러서 저장해주세요</span>
+      <div class="pb-lb"><span>📸 이렇게 올려주시면 돼요 (예시)</span></div>
+      <img src="promo-example.jpg" alt="에타 홍보게시판 게시 예시" loading="lazy" class="pb-example">
     </div>
     <div class="share-actions">
       <button class="save-btn" onclick="saveShareCard()">📸 이미지 저장</button>
@@ -3682,6 +3831,58 @@ function closeSuccess() {
 }
 
 // ====== 추천인 코드 생성기 ======
+// ====== 에타 홍보글 원고 (신청서에서 '홍보' 체크한 사람에게만 완료 화면에 표시) ======
+const PROMO_TITLE = '♥️ 대학생 온라인 쪽지뽑기 💌 👇';
+const PROMO_BODY = `📁 포스트잇 뽑기! 여성분 무료💘
+♥️ 2천명 돌파 📈 <쪽지팅>♥️
+
+✅️ 대학생 온라인 쪽지팅 💌
+👋 학교,MBTI, 자기소개 적으면✍️
+💌 나와 맞는 상대를 찾아드려요🙋‍♂️🙋‍♀️ 💌
+
+🩷 여학우 1:1🔥첫 신청 무료 🔥
+🩷 대학생끼리 매칭
+🩷 친구랑 2:2 / 3:3 미팅도 가능❗️
+🩷 여러 카드 중 선택도 가능
+
+✅️ 부담 없이 신청해보고 싶은 사람 🙋‍♀️
+
+👉 쪽지 하나 뽑아보기
+💌 https://postitt.cloud
+
+*서울권 재학생들이 직접 운영하는 이벤트입니다!`;
+
+function promoCopyText(text, btn) {
+  const original = btn.textContent;
+  const done = () => {
+    btn.textContent = '✓ 복사됨';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = original; btn.classList.remove('copied'); }, 1600);
+  };
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta); done();
+      } catch (e) {}
+    });
+  } else {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta); done();
+    } catch (e) {}
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const titleBtn = document.getElementById('promoTitleBtn');
+  const bodyBtn = document.getElementById('promoBodyBtn');
+  titleBtn?.addEventListener('click', () => promoCopyText(PROMO_TITLE, titleBtn));
+  bodyBtn?.addEventListener('click', () => promoCopyText(PROMO_BODY, bodyBtn));
+});
+
 function buildSuccessShareMessage(code) {
   const link = `https://postitt.cloud/?ref=${code}`;
   return (
@@ -3872,10 +4073,12 @@ document.getElementById('applyForm').addEventListener('submit', function(e) {
   const _inviteInstas = Array.from(this.querySelectorAll('.ifb-friend-insta'))
     .map(i => (i.value || '').trim().replace(/^@/, '').replace(/[^A-Za-z0-9._]/g, ''))
     .filter(v => v.length >= 2);
-  if (_introField && (_isMeeting || _hasCardExtra || _inviteInstas.length)) {
+  const _wantsPromo = !!(this.querySelector('#promoOpt')?.checked);
+  if (_introField && (_isMeeting || _hasCardExtra || _inviteInstas.length || _wantsPromo)) {
     const extras = [];
     if (_hasCardExtra) extras.push(`[카드옵션] ${_cardOption}`);
     if (_inviteInstas.length) extras.push(`[추천 친구 ${_inviteInstas.length}명] ${_inviteInstas.map(v => '@'+v).join(', ')} (각 친구 신청 시 카드+1)`);
+    if (_wantsPromo) extras.push('[홍보 신청]');
     if (_isMeeting) {
       const buildFriend = (idx) => {
         const n = (this.querySelector(`input[name="friend${idx}_name"]`) || {}).value || '';
@@ -3944,6 +4147,20 @@ document.getElementById('applyForm').addEventListener('submit', function(e) {
     const femaleFree = (_gender === '여' || _gender === '여자') && _isSogae;
     _successModalEl.classList.toggle('female-free', femaleFree);
   }
+
+  // ===== 에타 홍보 신청자에게만 홍보 박스 노출 =====
+  try {
+    const promoBox = document.getElementById('promoBox');
+    if (promoBox) {
+      if (_wantsPromo) {
+        document.getElementById('promoTitle').textContent = PROMO_TITLE;
+        document.getElementById('promoBody').textContent = PROMO_BODY;
+        promoBox.hidden = false;
+      } else {
+        promoBox.hidden = true;
+      }
+    }
+  } catch (e) {}
 
   // ===== 유효 신청에만 Solapi 계좌 안내 문자 발송 =====
   if (_validation.valid) {
