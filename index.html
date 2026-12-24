@@ -4480,8 +4480,8 @@ document.getElementById('successModal').addEventListener('click', function(e) {
 // ====== D-day countdown ======
 // 신청 마감일 — 바꾸려면 아래 날짜만 수정
 const APPLICATION_DEADLINE = new Date('2026-12-22T00:00:00+09:00');
-// 마감일 지나도 활성화 유지하고 싶으면 true로
-const FORCE_OPEN = false;
+// 마감일 지나도 활성화 유지하고 싶으면 true로 (상시 모집 모드)
+const FORCE_OPEN = true;
 
 function updateXmas() {
   const el = document.getElementById('xmasDday');
@@ -4499,6 +4499,7 @@ updateXmas();
 function updateDday() {
   const banner = document.getElementById('ddayBanner');
   const el = document.getElementById('ddayCount');
+  const bannerLbl = banner?.querySelectorAll('span:not(.dd-icon):not(.dd-count)')[0];
   const closedOverlay = document.getElementById('closedOverlay');
   const now = new Date();
   // 날짜 단위 계산 (시간 무시) — 한국식 D-day 표기에 자연스러움
@@ -4522,9 +4523,17 @@ function updateDday() {
     el.textContent = '오늘 마감 ⚠️';
     banner.classList.add('urgent');
   } else {
-    el.textContent = '신청 마감';
-    banner.classList.add('closed');
+    if (FORCE_OPEN) {
+      el.textContent = '상시 모집 중 💌';
+      if (bannerLbl) bannerLbl.style.display = 'none';
+    } else {
+      el.textContent = '신청 마감';
+      banner.classList.add('closed');
+      if (bannerLbl) bannerLbl.style.display = '';
+    }
   }
+  // 정상 D-day 표시 시 라벨 복원
+  if (days >= 0 && bannerLbl) bannerLbl.style.display = '';
 
   // 마감 후 closed overlay (FORCE_OPEN으로 무시 가능)
   if (closedOverlay) {
@@ -4814,8 +4823,15 @@ setTimeout(function initFloatCta(){
     const dday = document.getElementById('ddayCount')?.textContent || '';
     const total = document.getElementById('liveCount')?.textContent || '';
     const el = document.getElementById('floatVal');
+    const lbl = floatCta.querySelector('.lbl');
     if (!el) return;
-    el.textContent = total ? `${dday} · ${total}+ 명 신청` : dday;
+    // 상시 모집 모드면 라벨도 조정
+    if (typeof FORCE_OPEN !== 'undefined' && FORCE_OPEN && dday.includes('상시')) {
+      if (lbl) lbl.textContent = '💌 쪽지팅';
+      el.textContent = total ? `상시 모집 중 · ${total}+ 명 신청` : '상시 모집 중';
+    } else {
+      el.textContent = total ? `${dday} · ${total}+ 명 신청` : dday;
+    }
   }
   syncFloatCta();
   setInterval(syncFloatCta, 2000);
