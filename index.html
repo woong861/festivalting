@@ -3193,9 +3193,9 @@ body::before {
       <span class="dd-count" id="ddayCount">D-?</span>
     </div>
     <div class="early-bird-banner christmas" id="xmasBanner">
-      <span class="eb-emoji">🎄</span>
-      <span>크리스마스 <b>D-<span id="xmasDday">?</span></b> · 여학우 <b>소개팅 무료</b></span>
-      <span class="xmas-snow">❄</span>
+      <span class="eb-emoji">🎊</span>
+      <span>2027 <b>D-<span id="xmasDday">?</span></b> · 여학우 <b>소개팅 무료</b></span>
+      <span class="xmas-snow">✨</span>
     </div>
     <div class="live-counter" id="liveCounter">
       <span class="live-dot"></span>
@@ -3589,7 +3589,7 @@ body::before {
         <h3>💘 비용 입금 안내 💘</h3>
         <div class="block">
           <p class="block-title">쪽지팅 (1:1 소개팅)</p>
-          <p class="row"><span>남학우</span><strong><span class="old-price">20,000원</span><span class="sale-price">16,000원</span><span class="save-badge">-4천원</span></strong></p>
+          <p class="row"><span>남학우</span><strong><span class="old-price">20,000원</span><span class="sale-price">18,000원</span><span class="save-badge">-2천원</span></strong></p>
           <p class="row"><span>여학우</span><strong><span class="sale-price" style="color:#c43d8a">무료</span><span class="save-badge">FREE</span></strong></p>
         </div>
         <div class="block">
@@ -4493,13 +4493,17 @@ const FORCE_OPEN = true;
 
 function updateXmas() {
   const el = document.getElementById('xmasDday');
+  const banner = document.getElementById('xmasBanner');
   if (!el) return;
   const now = new Date();
-  const year = (now.getMonth() === 11 && now.getDate() > 25) ? now.getFullYear() + 1 : now.getFullYear();
-  const xmas = new Date(year, 11, 25);
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const days = Math.round((xmas - today) / 86400000);
-  if (days === 0) el.textContent = 'DAY 🎅';
+  const todayDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const target = new Date(2027, 0, 1); // 2027-01-01
+  const days = Math.round((target - todayDate) / 86400000);
+  if (days < 0) {
+    if (banner) banner.style.display = 'none';
+    return;
+  }
+  if (days === 0) el.textContent = 'DAY 🎊';
   else el.textContent = days;
 }
 updateXmas();
